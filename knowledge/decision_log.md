@@ -45,3 +45,10 @@ Dated record of modelling, data and dashboard decisions, and discrepancies found
   GitHub schedule delay, not a failure.
 - **2026-12-16** — Correction from C: only C curates `data/catches.csv`; M is a contributor, not a curator. README (inherited text said "C and M curate"), OPERATIONS, CLAUDE.md and the guide agent updated.
 - **2026-12-16** — iPhone home-screen app: title hidden under the status bar (C's screenshot). Added black-translucent status-bar style, extra top padding in standalone mode, dark theme-color, and landscape safe-area gutters.
+- **2026-12-16** — Field-app features (C chose offline, daylight, sun mode): service worker + manifest + icons
+  (network first, saved copy offline, offline banner); windows limited to computed Singapore
+  sunrise–sunset instead of fixed 07:00–19:00 (planning constraint, not a fish-rule recalibration; JS and
+  Python verified identical on 134 days over 13 months); night shading and sunrise/sunset on the
+  recommendation card; high-contrast sun mode. "Right now" strip was prototyped and removed (not chosen).
+- **2026-12-16** — Correction from C: St John's boats run roughly hourly; leaving at 12:50 on 10 Dec was
+  C's choice, not a ferry constraint.

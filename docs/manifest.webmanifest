@@ -1,0 +1,14 @@
+{
+  "name": "Mullet Tide Lab SG",
+  "short_name": "Tide Lab",
+  "description": "Provisional tide-based fishing windows for diamondscale mullet in Singapore.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f5c60",
+  "theme_color": "#0f5c60",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}

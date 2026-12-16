@@ -3,10 +3,34 @@
   "version": "provisional-2026-12",
   "status": "experimental",
   "anchors": [
-    {"range": 1.6, "from": 0.5, "to": 3.5, "label": "Neap-like"},
-    {"range": 2.2, "from": 1.0, "to": 3.5, "label": "Intermediate"},
-    {"range": 3.0, "from": 2.0, "to": 3.5, "label": "Spring-like"}
+    {
+      "range": 1.6,
+      "from": 0.5,
+      "to": 3.5,
+      "label": "Neap-like"
+    },
+    {
+      "range": 2.2,
+      "from": 1.0,
+      "to": 3.5,
+      "label": "Intermediate"
+    },
+    {
+      "range": 3.0,
+      "from": 2.0,
+      "to": 3.5,
+      "label": "Spring-like"
+    }
   ],
-  "regime_thresholds": {"neap_below": 2.0, "spring_from": 2.5},
-  "planning_hours": {"from": 7, "to": 19, "min_window_h": 0.5}
+  "regime_thresholds": {
+    "neap_below": 2.0,
+    "spring_from": 2.5
+  },
+  "planning_hours": {
+    "mode": "daylight",
+    "from": 7,
+    "to": 19,
+    "min_window_h": 0.5,
+    "_comment": "mode 'daylight' limits windows to Singapore sunrise-sunset for each day; 'fixed' uses from/to hours (SGT)."
+  }
 }

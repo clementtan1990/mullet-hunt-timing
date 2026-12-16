@@ -18,5 +18,11 @@ Log every session, including blanks, in `data/sessions.csv` and `data/observatio
 ## Window rules
 Edit `data/model_rules.json` (anchors, regime thresholds, daylight planning hours) to recalibrate; the dashboard picks them up on the next build and `src/trip_plan.py` uses them immediately. Record the reasons in `knowledge/decision_log.md`. Window logic is duplicated in `src/tidelib.py` and `docs/index.html`: keep them in step.
 
+## Field-app features
+- **Offline**: `docs/sw.js` saves the page and `data.json` (about two years of tides) on the phone; with no signal the saved copy is shown with an "Offline" note. When you add or rename files the page needs, add them to `ASSETS` in `sw.js` and bump `CACHE` (e.g. `tidelab-v2`).
+- **Install**: `docs/manifest.webmanifest` and the icons make it installable (iPhone: Safari → Share → Add to Home Screen).
+- **Daylight**: windows are limited to Singapore sunrise–sunset for each day (`planning_hours.mode = "daylight"` in `data/model_rules.json`; set `"fixed"` to use from/to hours). The sunrise calculation is mirrored in `src/tidelib.py`.
+- **Sun mode**: high-contrast toggle in the app bar, remembered on the phone.
+
 ## Tide coverage
 The forecast uses the published MSS table when a day is fully covered, otherwise calculated tides (TICON-4 via pyTMD, about two years ahead; checked against published tables on every build and refused if the check fails). The engine needs no network, so `python src/build.py --offline` also produces calculated tides when pyTMD is installed. The dashboard's recommendation card names the source used for each day.

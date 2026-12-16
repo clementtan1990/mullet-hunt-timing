@@ -44,6 +44,8 @@ jobs:
           ls -lah docs/
           test -s docs/index.html
           test -s docs/data.json
+          test -s docs/sw.js
+          test -s docs/manifest.webmanifest
           python -m json.tool docs/data.json > /dev/null
 
       - name: Save updated data
