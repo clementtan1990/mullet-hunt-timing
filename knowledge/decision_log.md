@@ -13,8 +13,9 @@ Dated record of modelling, data and dashboard decisions, and discrepancies found
 - **2026-12-16** — Observed: repository is **public**, so `data/catches.csv` (precise times and
   locations for C and M) is publicly visible despite handoff §14 ("do not publish precise catch
   histories without contributor consent"). Raised with C; no data moved.
-- **2026-12-16** — Observed: last committed `docs/data.json` has 0 calculated (harmonic) extrema;
-  Actions build needs checking for whether pyTMD validation passes online.
+- **2026-12-16** — Observed: last committed `docs/data.json` has 0 calculated (harmonic) extrema.
+  *Correction (same day):* that file was from a local offline build; the Actions build does produce
+  calculated tides (see below), so the live site already covered dates after December.
 - **2026-12-16** — Note: C001 (C, milkfish 14:25) and M028 (M, DSM 12:47) are both St John's on
   19 Sep 2025 — separate angler sessions on the same day.
 - **2026-12-16** — C's standing instruction: log all observations C reports into the repository
@@ -32,3 +33,13 @@ Dated record of modelling, data and dashboard decisions, and discrepancies found
   "avoid redundant date buttons" guideline). If today has no predictions, the first available date is
   selected. Window logic copied unchanged (verified identical windows); getDay now also returns the
   day's high/low events.
+- **2026-12-16** — Tide coverage: Actions logs show the calculated-tide engine running and passing its
+  pilot check (9,441 high/lows to Jan 2028; 2021 holdout avg error 4.8 min / 0.11 m). Agreement with the
+  Dec 2026 published table: mean 10 min / 0.05 m (max 26 min / 0.16 m). Changes: the engine now also runs
+  in `--offline` builds (it needs no network); `tidelib.load_series(dates)` covers requested historical
+  dates so local tools give tide context for past sessions; trip_plan prints the accuracy check when it
+  uses calculated tides; the dashboard names the tide source on the recommendation card.
+- **2026-12-16** — Added subagents `tide-data-engineer` and `field-researcher`; the guide keeps logging,
+  interpretation and recommendations. Tide refresh stays in the build pipeline (no agent).
+- **2026-12-16** — Note: scheduled Actions runs start hours late (e.g. 12:20 UTC vs 01:15 UTC cron) —
+  GitHub schedule delay, not a failure.

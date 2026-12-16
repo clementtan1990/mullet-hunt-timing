@@ -10,17 +10,23 @@ Source: MSS published tides (reference location unconfirmed). Predictions end 30
   unworkable below ~3 m so a neap NSRCC session is not informative for the timing question.
 
 ## Data tasks
-- [ ] T1 Historical tide enrichment for all 36 catches (intraday height/stage), using one station
-      and datum; process RSYC 2023, Raffles 2022, RSYC West Coast 2025 PDFs. Never mix stations.
+- [ ] T1 Historical tide enrichment: all 30 offshore DSM now have calculated-tide matches in the build.
+      Remaining: cross-check against published tables (RSYC 2023, Raffles 2022, RSYC West Coast 2025
+      PDFs) and decide on mainland catches (needs a validated eastern station). Never mix stations.
+      → good job for the `tide-data-engineer` subagent.
+- [ ] R0 Build a 'fishable hours' baseline (daylight × ferry hours × tide stage) to compare the
+      catch-time stage distribution against, so the falling-tide share is not just when people fish.
 - [ ] T2 Re-verify the 2021 daily ranges in `data/daily_ranges.csv` against original sources.
 - [ ] T3 Re-validate C's 2025 tide estimates (previously Tanjong Changi reference).
 - [x] T4 C's two blank St John's sessions logged (13 Oct 2026, 10 Dec 2026).
 - [x] T4b Times for both blanks ~10:00–12:30; 13 Oct year 2026 confirmed. (Rods not recorded; assumed 1 in rod-hours.)
-- [ ] T4c Obtain published tide predictions for October 2026 (only Dec 2026 is cached) so
-      the 13 Oct blank gets tide context — same source/station as the forecast cache.
+- [x] T4c 13 Oct blank now has tide context from calculated tides (published Oct 2026 table still
+      not cached; optional cross-check).
 - [ ] T5 Confirm MSS station identity and vertical datum; check redistribution terms.
-- [ ] T6 Check whether the Actions build produces harmonic extrema (pyTMD) and validation numbers.
-- [ ] T7 Extend tide coverage beyond the current month (official fetch only gets the live month).
+- [x] T6 Actions build produces calculated tides (9,441 high/lows to Jan 2028); pilot check passes
+      (2021 holdout: 4.8 min / 0.11 m; Dec 2026: 10 min / 0.05 m mean vs published).
+- [x] T7 Coverage beyond the current month comes from calculated tides; local tools and offline
+      builds now use them too (pip install -r requirements.txt). Published table remains first choice.
 - [ ] T8 Test live photo ingestion with OPENAI_API_KEY.
 - [ ] T9 Decide on privacy: public repo exposes per-catch times/locations.
 

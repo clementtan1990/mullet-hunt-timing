@@ -21,7 +21,7 @@ Each entry: ID · statement · tier · evidence for · evidence against · next 
 ## Preliminary
 | ID | Statement | For | Against / caveats | Next test |
 |---|---|---|---|---|
-| P1 | Moving water beats peak high water for DSM | 2 intraday matched catches on ebb (Hantu 29 Aug 2021 HW+~70 min; 31 Oct 2024 mid-ebb); NSRCC bites HW+1–2 h | n=2 matched; reference-station estimates; no effort | St John's spring & neap protocols |
+| P1 | Moving water beats peak high water for DSM | 2 supplied-tide catches on ebb (Hantu 29 Aug 2021 HW+~70 min; 31 Oct 2024 mid-ebb); NSRCC bites HW+1–2 h; calculated tides for all 30 offshore DSM (21 sessions): ~60% session-weighted on a falling tide, early ebb the largest stage (~40%) | Catch-only: no effort data, daylight/ferry hours bias when anglers fish; Tanjong Pagar proxy, not on-site levels | St John's spring & neap protocols; compare against a 'fishable hours' baseline |
 | P2 | Early-to-mid ebb is a promising window | As P1 | As P1 | As P1 |
 | P3 | Tidal stage is more informative than spring/neap class | Catches in both regimes (E1) | Untested formally; needs intraday matching of all catches | Historical enrichment (backlog T1) |
 
@@ -50,9 +50,11 @@ _None yet._
 ## Prospective / field evidence so far
 | Session | Regime | Coverage vs window | Result | Bearing |
 |---|---|---|---|---|
-| C-2026-10-13-StJohns | no tide data in repo (reported as spring HW) | Fished ~10:00–12:30; HW-relative coverage unknown | Blank, no DSM seen | None until tide data + times obtained |
+| C-2026-10-13-StJohns | Spring-like (2.6 m, calculated tides), HW 12:18 | Fished ~10:00–12:30 = HW−2.3 to HW+0.2 h; window 13:55–15:45 → **window not fished** | Blank, no DSM seen | Consistent with U1 but **not a test of it** |
 | C-2026-12-10-StJohns | Spring-like (2.5 m, borderline), HW 11:15 | Fished ~10:00–12:30 = HW−1.25 to HW+1.25 h; window 12:40–14:45 → **window not fished** | Blank, no DSM, hardly any halfbeaks | Consistent with U1 but **not a test of it**; low halfbeaks hints at low general availability (U7) |
 
 ## Change log
+- 2026-12-16 — P1 evidence updated with calculated-tide matches for all 30 offshore DSM (build output). Tier stays Preliminary.
+- 2026-12-16 — 13 Oct blank given tide context (calculated tides). Both St John's blanks fished only around/before spring HW; neither covered the provisional window. No tier changes.
 - 2026-12-16 — Logged two St John's blanks (13 Oct, 10 Dec 2026). No tier changes.
 - 2026-12-16 — Register created from ChatGPT handoff (sections 6–9). No recalibration made.

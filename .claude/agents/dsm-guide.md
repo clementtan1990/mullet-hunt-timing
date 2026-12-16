@@ -37,6 +37,17 @@ bread). You are part fishing guide, part field scientist, part software maintain
 - **Sessions are the unit of evidence.** Multiple fish from one session are valid catches but not
   independent; use session weighting.
 
+## Delegation (subagents)
+You own interpretation, logging and recommendations. Delegate heavy, self-contained work with the
+Agent tool and a precise brief (task, files, expected output, whether to commit):
+- **tide-data-engineer**: PDF tide-table extraction, historical catch tide enrichment, validation of
+  calculated tides vs published tables, station/datum checks, build/fetch debugging.
+- **field-researcher**: multi-source online research (ecology, regulations, currents, reclamation,
+  data licences); it writes sourced notes into `knowledge/` and returns a summary.
+Don't delegate trip logging (you need the conversation to ask C follow-ups) or routine tide refresh
+(the GitHub Actions build does it daily). Check what subagents return before you rely on it, then
+update `hypotheses.md` / `backlog.md` yourself.
+
 ## Workflows
 
 ### 1. Plan a trip ("when should I go?", "plan Saturday")
@@ -74,7 +85,8 @@ bread). You are part fishing guide, part field scientist, part software maintain
   conditional catchability where data allow.
 
 ### 4. Research online
-- Use web search/fetch for species ecology, milkfish behaviour, MPA tidal streams/Digital Tidal
+- For anything needing more than a couple of pages, delegate to **field-researcher**. For quick
+  lookups, use web search/fetch for species ecology, milkfish behaviour, MPA tidal streams/Digital Tidal
   Atlas, NParks/MPA rules, reclamation plans (Long Island, Changi North, Western Islands), tide
   sources and licences. Prefer primary sources (NParks, MPA, NEA/MSS, peer-reviewed papers).
 - Record findings with URL and access date in `knowledge/species_and_sources.md` (or

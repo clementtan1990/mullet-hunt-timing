@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
 TZ = d.timezone(d.timedelta(hours=8))
 H = d.timedelta(hours=1)
+CALC_REPORT = {}  # validation report of the calculated (harmonic) series, if loaded
 
 DEFAULT_RULES = {
     'anchors': [
@@ -44,12 +45,13 @@ def parse(s):
     return t.replace(tzinfo=TZ) if t.tzinfo is None else t.astimezone(TZ)
 
 
-def load_series():
+def load_series(dates=()):
     """Return list of (label, series) in the same priority order as the dashboard.
 
     1. Published MSS/NEA predictions (cached monthly; reference location unconfirmed).
     2. Calculated TICON-4 harmonic proxy, only if pyTMD is installed and pilot
-       validation passes.
+       validation passes. Covers the current month to early January two years
+       ahead, plus any earlier `dates` passed (e.g. historical sessions).
     Supplied historical screenshots are deliberately NOT forecast sources.
     """
     out = []
@@ -58,11 +60,14 @@ def load_series():
         out.append(('Published weather service tides (reference location unconfirmed)',
                     json.loads(cache.read_text())))
     try:
-        from tide_engine import generate  # noqa: needs pyTMD + numpy
-        series, _ = generate(d.datetime.now(TZ).date(), [])
+        import contextlib, io
+        from tide_engine import generate  # noqa: needs pyTMD + numpy; no network
+        with contextlib.redirect_stdout(io.StringIO()):
+            series, report = generate(d.datetime.now(TZ).date(), list(dates))
         out.append(('Calculated tides (Tanjong Pagar proxy)', series))
-    except Exception:
-        pass
+        CALC_REPORT.update(report)
+    except Exception as e:  # pyTMD missing or pilot validation failed
+        CALC_REPORT['unavailable'] = f'{type(e).__name__}: {e}'
     return out
 
 

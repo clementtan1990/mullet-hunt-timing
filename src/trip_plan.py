@@ -14,7 +14,7 @@ import argparse
 import datetime as d
 import sys
 
-from tidelib import H, TZ, first_available, load_rules, load_series
+from tidelib import CALC_REPORT, H, TZ, first_available, load_rules, load_series
 
 clock = lambda t: t.strftime('%H:%M')
 
@@ -39,6 +39,9 @@ def plan_day(date, sources, rules, proto):
         print('Do not guess: check the official MSS/NEA monthly table or MPA Singapore Tide Tables.')
         return
     print(f'Source: {label}')
+    if label.startswith('Calculated') and CALC_REPORT.get('holdout_2021'):
+        v = CALC_REPORT['holdout_2021']
+        print(f"  (check vs published 2021 table: avg timing error {v['time_mae_min']} min, avg height error {v['height_mae_m']} m)")
     print('High/low tides: ' + ', '.join(f"{clock(t)} {c} {h:.1f} m" for t, h, c in x['events']))
     print(f"Daily range {x['range']:.1f} m ({x['low']:.1f} to {x['high']:.1f} m) -> {x['regime']}")
     print(f"Provisional rule: start HW+{x['rule']['from']:.1f} h, end HW+{x['rule']['to']:.1f} h "
@@ -71,10 +74,12 @@ def main():
                    help='print 30-min schedule relative to daytime high water')
     a = p.parse_args()
     rules = load_rules()
-    sources = load_series()
+    day = d.date.fromisoformat(a.date) if a.date else d.datetime.now(TZ).date()
+    sources = load_series([day])
     if not sources:
         sys.exit('No tide sources available (data/official_mss_cache.json missing).')
-    day = d.date.fromisoformat(a.date) if a.date else d.datetime.now(TZ).date()
+    if 'unavailable' in CALC_REPORT:
+        print('Note: calculated tides unavailable (' + CALC_REPORT['unavailable'] + '); install with pip install -r requirements.txt', file=sys.stderr)
     if a.outlook:
         print(f'{"date":<16}{"regime":<14}{"range":>6}  windows')
         for i in range(a.outlook):

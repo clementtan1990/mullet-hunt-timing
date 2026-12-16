@@ -189,7 +189,13 @@ def main():
     a = p.parse_args()
     sessions, obs, catches = read('sessions.csv'), read('observations.csv'), read('catches.csv')
     problems = validate(sessions, obs)
-    rows, bins = analyse(sessions, obs, catches, load_series(), load_rules())
+    dates = []
+    for s in sessions:
+        try:
+            dates.append(d.date.fromisoformat(s['date']))
+        except (KeyError, ValueError):
+            pass
+    rows, bins = analyse(sessions, obs, catches, load_series(dates), load_rules())
     text = report(rows, bins, problems)
     if a.out:
         Path(a.out).parent.mkdir(parents=True, exist_ok=True)

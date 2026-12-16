@@ -20,7 +20,7 @@ Local offline test: `python src/build.py --offline` then `python -m http.server 
 - See OPERATIONS.md for maintenance.
 
 ## DSM Guide agent and field research (Dec 2026)
-- `CLAUDE.md` + `.claude/agents/dsm-guide.md` define the Claude guide agent (trip planning, field-note capture and analysis, online research, dashboard development). Slash commands: `/plan-trip`, `/log-trip`, `/analyse-trips`.
+- `CLAUDE.md` + `.claude/agents/dsm-guide.md` define the Claude guide agent (trip planning, field-note capture and analysis, online research, dashboard development). Slash commands: `/plan-trip`, `/log-trip`, `/analyse-trips`. Supporting subagents: `tide-data-engineer` and `field-researcher`.
 - `knowledge/` holds the archived ChatGPT handoff (verbatim) and the living hypothesis register, grounds, sources, decision log and backlog.
 - Prospective sessions (blanks included): `data/sessions.csv`, `data/observations.csv`; narrative notes and protocols in `field_notes/`.
 - Provisional window rules now live in `data/model_rules.json` (published to the dashboard via `data.json`). Tools: `python src/trip_plan.py`, `python src/field_analysis.py`.

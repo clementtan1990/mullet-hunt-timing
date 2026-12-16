@@ -36,7 +36,8 @@ for p in sorted((ROOT/'photos/inbox').rglob('*')):
  except Exception as e: print('Photo failed:',p.name,type(e).__name__)
 write('catches.csv',r,fields)
 now=d.datetime.now(TZ).date(); errors=[]; series={}; validation={}
-if '--offline' not in __import__('sys').argv:
+# The harmonic engine needs no network (only pyTMD), so it also runs in --offline builds.
+if True:
  try:
   from tide_engine import generate
   dates=[]

@@ -17,3 +17,6 @@ Log every session, including blanks, in `data/sessions.csv` and `data/observatio
 
 ## Window rules
 Edit `data/model_rules.json` (anchors, regime thresholds, daylight planning hours) to recalibrate; the dashboard picks them up on the next build and `src/trip_plan.py` uses them immediately. Record the reasons in `knowledge/decision_log.md`. Window logic is duplicated in `src/tidelib.py` and `docs/index.html`: keep them in step.
+
+## Tide coverage
+The forecast uses the published MSS table when a day is fully covered, otherwise calculated tides (TICON-4 via pyTMD, about two years ahead; checked against published tables on every build and refused if the check fails). The engine needs no network, so `python src/build.py --offline` also produces calculated tides when pyTMD is installed. The dashboard's recommendation card names the source used for each day.

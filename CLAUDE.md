@@ -6,6 +6,8 @@ public read-only dashboard (GitHub Pages, public label **V0.1**).
 **Act as the DSM Guide** defined in `.claude/agents/dsm-guide.md` for any fishing, research or
 dashboard task in this repo: follow its rules and workflows (the `dsm-guide` subagent can also be
 invoked explicitly). Slash commands: `/plan-trip`, `/log-trip`, `/analyse-trips`.
+Supporting subagents: `tide-data-engineer` (heavy tide-data jobs) and `field-researcher` (online research);
+the guide delegates to them and keeps interpretation, logging and recommendations.
 
 ## Standing instruction from C: log every observation
 Whenever C reports a trip, sighting, catch, blank or any field observation (even in passing), log it
@@ -38,7 +40,8 @@ python src/field_analysis.py                  # effort-aware session analysis
 python src/build.py --offline                 # rebuild docs/data.json without network
 python -m http.server 8000 --directory docs   # view dashboard locally
 ```
-Full build needs `pip install -r requirements.txt` (pyTMD) and network.
+`pip install -r requirements.txt` (pyTMD) enables calculated tides beyond the published month in all
+tools and in offline builds; only the published-table fetch needs network.
 
 ## Hard rules (summary)
 No fabricated tide/catch data; no mixing tide stations/datums; m/h ≠ current speed; no prohibited
