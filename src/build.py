@@ -36,7 +36,8 @@ for p in sorted((ROOT/'photos/inbox').rglob('*')):
  except Exception as e: print('Photo failed:',p.name,type(e).__name__)
 write('catches.csv',r,fields)
 now=d.datetime.now(TZ).date(); errors=[]; series={}; validation={}
-if '--offline' not in __import__('sys').argv:
+# The harmonic engine needs no network (only pyTMD), so it also runs in --offline builds.
+if True:
  try:
   from tide_engine import generate
   dates=[]
@@ -101,5 +102,8 @@ if '--offline' not in __import__('sys').argv:
   official.update(fetch_current(now))
   cache.write_text(json.dumps(official,sort_keys=True))
  except Exception as e: errors.append('Official source unavailable: '+str(e))
-(ROOT/'docs/data.json').write_text(json.dumps(dict(total_records=len(r),species_counts=dict(Counter(x['species'] for x in r)),research=research,extrema=series,official=official,manual=manual,errors=errors,validation=validation,updated=d.datetime.now(TZ).isoformat())))
+rules=None
+try: rules=json.loads((DATA/'model_rules.json').read_text())
+except (OSError,ValueError): errors.append('model_rules.json missing or unreadable; dashboard uses built-in defaults')
+(ROOT/'docs/data.json').write_text(json.dumps(dict(rules=rules,total_records=len(r),species_counts=dict(Counter(x['species'] for x in r)),research=research,extrema=series,official=official,manual=manual,errors=errors,validation=validation,updated=d.datetime.now(TZ).isoformat())))
 print('Built',len(r),'records;',len(series),'harmonic extrema;',len(official),'official extrema')

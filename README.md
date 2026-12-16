@@ -1,6 +1,6 @@
 # Mullet Tide Lab SG v0.4
 
-Read-only GitHub Pages site: Forecast and Research. C and M curate the catch register in GitHub; no public administrative controls or row-status workflow.
+Read-only GitHub Pages site: Forecast and Research. Only C curates the catch register in GitHub (M contributes catch photos but does not edit the register); no public administrative controls or row-status workflow.
 
 ## Install or replace existing repository
 1. Unzip this complete repository. If upgrading, back up your current data/catches.csv, photos, manual tide CSVs and caches. This release ships the original 36 records; merge any newer records you have added, using the new CSV header (no status column).
@@ -18,3 +18,9 @@ Local offline test: `python src/build.py --offline` then `python -m http.server 
 - TICON-4 approximate harmonic proxy retained, pending numerical validation; rejects predictions if small pilot checks fail. The official table is not assumed to match the offshore station for historical research. No actual current-speed predictions.
 - Research recalculates from scratch on each run. Catch-time matches and daily tidal ranges are distinct. Harmonic matches use angler/date session weighting; manual and harmonic evidence shown separately. No effort denominator, no calibrated catch probability. Do not use for navigation.
 - See OPERATIONS.md for maintenance.
+
+## DSM Guide agent and field research (Dec 2026)
+- `CLAUDE.md` + `.claude/agents/dsm-guide.md` define the Claude guide agent (trip planning, field-note capture and analysis, online research, dashboard development). Slash commands: `/plan-trip`, `/log-trip`, `/analyse-trips`. Supporting subagents: `tide-data-engineer` and `field-researcher`.
+- `knowledge/` holds the archived ChatGPT handoff (verbatim) and the living hypothesis register, grounds, sources, decision log and backlog.
+- Prospective sessions (blanks included): `data/sessions.csv`, `data/observations.csv`; narrative notes and protocols in `field_notes/`.
+- Provisional window rules now live in `data/model_rules.json` (published to the dashboard via `data.json`). Tools: `python src/trip_plan.py`, `python src/field_analysis.py`.
