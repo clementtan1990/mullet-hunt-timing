@@ -16,8 +16,6 @@ button:focus-visible,svg:focus-visible,summary:focus-visible{outline:2px solid v
 .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
 /* App bar */
 .appbar{background:var(--brand-2);color:#fff;padding-top:env(safe-area-inset-top)}
-/* Home-screen app: page runs under the status bar; keep the title clear of it and its blur. */
-@media (display-mode:standalone){.appbar{padding-top:calc(env(safe-area-inset-top) + 14px)}.appbar .wrap{padding-bottom:6px}}
 .wrap{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
 .appbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px}
 .brand b{display:block;font-size:18px;letter-spacing:-.2px}.brand span{font-size:12.5px;opacity:.8}
@@ -108,10 +106,13 @@ footer{padding:4px 0 24px}footer small{display:block}
 :root[data-sun] .tidelist span,:root[data-sun] .chip{border:1.5px solid #000}
 :root[data-sun] .calgrid button .r{color:#000}
 :root[data-sun] .daynav button,:root[data-sun] .calhead button{border:2px solid #000}
+@media (hover:none){.hint{display:none}.tidechart svg{touch-action:auto}}
 /* Phone */
 @media (max-width:760px){
  .wrap{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
- .appbar .wrap{min-height:52px}.brand b{font-size:17px}.brand span{font-size:12px}.sunbtn .lg{display:none}.sunbtn{padding:6px 10px}
+ /* iOS blurs the status bar and ~20pt below it (also in home-screen apps): keep the title clear on every phone. */
+ .appbar{padding-top:calc(env(safe-area-inset-top) + 24px)}
+ .appbar .wrap{min-height:52px;padding-bottom:4px}.brand b{font-size:17px}.brand span{font-size:12px}.sunbtn .lg{display:none}.sunbtn{padding:6px 10px}
  .tabs.top{display:none}
  .tabs.bottom{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--card);border-top:1px solid var(--line);padding:6px 12px calc(6px + env(safe-area-inset-bottom));gap:8px;box-shadow:0 -2px 10px #0b2a2f14}
  .tabs.bottom button{flex:1;padding:8px 0;border-radius:12px;font-weight:700;font-size:14px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px}
@@ -174,7 +175,7 @@ function hero(x){
  const tides=(x.events||[]).map(e=>`<span>${clock(e.t)} <b>${e.c==='H'?'High':'Low'}</b> ${e.h.toFixed(1)} m</span>`).join('')+`<span class="sunchip">${clock(x.sun.rise)} Sunrise</span><span class="sunchip">${clock(x.sun.set)} Sunset</span>`;
  return `<section class="card hero o1">${head}<span class="chip"><i class="dot ${cls(x.regime)}"></i>${x.regime} · ${x.range.toFixed(1)} m range</span><div class="label">Suggested test window${x.windows.length>1?'s':''} · provisional</div>${wins}<div class="label">Tides &amp; daylight</div><div class="tidelist">${tides||'<span>—</span>'}</div><p class="src">${srcNote(x)}</p><p class="why"><b>Why:</b> ${rationale(x)} Rule for this range: ${hrs(x.rule.from)} to ${hrs(x.rule.to)} after high water.</p></section>`;
 }
-function chartCard(x){if(!x)return '';return `<section class="card o2"><h2>Tide curve</h2><div class="tidechart" id="chartbox"><svg id="tideplot" tabindex="0" role="img" aria-label="Predicted water level through the day. Tap, drag or hover to inspect; arrow keys move through times."></svg><div class="charttip" id="charttip" role="status" hidden></div></div><div class="legendline"><span><i style="background:var(--window)"></i>Suggested window</span><span><i style="background:var(--night);border:1px solid var(--line)"></i>Night</span>${day===today?'<span><i style="background:none;border-left:2px dashed var(--muted);width:2px;height:12px"></i>Now</span>':''}<span>Tap or drag on the curve for details</span></div></section>`}
+function chartCard(x){if(!x)return '';return `<section class="card o2"><h2>Tide curve</h2><div class="tidechart" id="chartbox"><svg id="tideplot" tabindex="0" role="img" aria-label="Predicted water level through the day. Tap, drag or hover to inspect; arrow keys move through times."></svg><div class="charttip" id="charttip" role="status" hidden></div></div><div class="legendline"><span><i style="background:var(--window)"></i>Suggested window</span><span><i style="background:var(--night);border:1px solid var(--line)"></i>Night</span>${day===today?'<span><i style="background:none;border-left:2px dashed var(--muted);width:2px;height:12px"></i>Now</span>':''}<span class="hint">Hover over the curve for details</span></div></section>`}
 function drawChart(){
  const svg=$('#tideplot'),box=$('#chartbox');const x=getDay(day);if(!svg||!x)return;
  const W=Math.max(280,Math.round(box.clientWidth)),Hh=W<520?210:250,L=34,R=12,T=26,B=28,pw=W-L-R,ph=Hh-T-B;
@@ -191,6 +192,8 @@ function drawChart(){
  let now='';if(day===today){const nh=(Date.now()-x.t)/H;if(nh>=0&&nh<=24)now=`<path d="M${X(nh)} ${T}V${T+ph}" stroke="var(--muted)" stroke-dasharray="4 3"/>`}
  svg.setAttribute('viewBox',`0 0 ${W} ${Hh}`);
  svg.innerHTML=`${night}${wins}${g}<path d="${area}" fill="var(--fill)"/><path d="${line}" fill="none" stroke="var(--curve)" stroke-width="2.5" stroke-linejoin="round"/>${now}${ext}<g id="cursor" visibility="hidden" pointer-events="none"><line y1="${T}" y2="${T+ph}" stroke="var(--muted)" stroke-dasharray="3 3"/><circle r="6" fill="var(--curve)" stroke="var(--card)" stroke-width="2.5"/></g><rect x="${L}" y="0" width="${pw}" height="${Hh}" fill="transparent"/>`;
+ // Phones/tablets (no hover): no tooltip; the chart is display-only so scrolling stays smooth.
+ if(matchMedia('(hover: none)').matches){svg.removeAttribute('tabindex');svg.setAttribute('aria-label','Predicted water level through the day.');return}
  const tip=$('#charttip'),cur=svg.querySelector('#cursor'),ln=cur.querySelector('line'),dot=cur.querySelector('circle');let index=day===today?Math.max(0,Math.min(96,Math.round((Date.now()-x.t)/H*4))):48;
  function show(i){index=Math.max(0,Math.min(96,i));const p=x.pts[index],t=x.t+index*H/4,px=X(index/4),py=Y(p.h);ln.setAttribute('x1',px);ln.setAttribute('x2',px);dot.setAttribute('cx',px);dot.setAttribute('cy',py);cur.setAttribute('visibility','visible');const inW=x.windows.some(w=>t>=w.a&&t<w.b);const stage=Math.abs(p.rate)<.015?'Near high/low water':(p.rate>0?'Rising':'Falling')+' ('+p.stage.toLowerCase()+')';tip.innerHTML=`<b>${index===96?'24:00':clock(t)} SGT</b><br>${p.h.toFixed(2)} m · ${esc(stage)}<br>${p.rate>=0?'+':''}${p.rate.toFixed(2)} m/h water-level change${p.afterHigh!==null?'<br>'+p.afterHigh.toFixed(1)+' h after high water':''}<br>${inW?'<b>Inside suggested window</b>':'Outside suggested window'}`;tip.hidden=false;const s=W/box.clientWidth,bx=px/s,by=py/s;tip.style.left=Math.max(0,Math.min(box.clientWidth-tip.offsetWidth,bx-tip.offsetWidth/2))+'px';tip.style.top=Math.max(0,by-tip.offsetHeight-14)+'px';}
  function move(e){const r=svg.getBoundingClientRect(),vx=(e.clientX-r.left)*W/r.width;show(Math.round((vx-L)*96/pw));}

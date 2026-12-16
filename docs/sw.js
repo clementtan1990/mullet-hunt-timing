@@ -2,7 +2,7 @@
 // Network first (so a fresh build shows when online); falls back to the copy saved on the
 // phone when there is no signal. data.json holds ~2 years of tide predictions, so the
 // forecast keeps working offline. Bump CACHE when the list of files changes.
-const CACHE = 'tidelab-v1';
+const CACHE = 'tidelab-v2';
 const ASSETS = ['./', 'index.html', 'data.json', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

@@ -52,3 +52,5 @@ Dated record of modelling, data and dashboard decisions, and discrepancies found
   recommendation card; high-contrast sun mode. "Right now" strip was prototyped and removed (not chosen).
 - **2026-12-16** — Correction from C: St John's boats run roughly hourly; leaving at 12:50 on 10 Dec was
   C's choice, not a ferry constraint.
+- **2026-12-16** — Header still blurred on C's iPhone (iOS blurs ~20pt below the status bar; the standalone-only padding never applied, as iOS reads home-screen settings at install). Phone header now always padded by safe-area inset + 24px; service-worker cache bumped to v2.
+- **2026-12-16** — C: tooltip disabled on touch devices (hover: none); the chart is display-only on phones, while desktop hover and keyboard keep it. Note: this departs from the handoff's 'mobile touch tooltip' requirement at C's request.
