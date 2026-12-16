@@ -23,7 +23,7 @@ Dated record of modelling, data and dashboard decisions, and discrepancies found
 - **2026-12-16** — Logged blanks C-2026-10-13-StJohns and C-2026-12-10-StJohns with blank start/end
   times (not supplied). `field_analysis.py` now accepts sessions with unknown effort: they count as
   sessions, not in rod-hour rates.
-- **2026-12-16** — Dashboard redesign proposed (branch only, pending C's approval): single responsive
+- **2026-12-16** — Dashboard redesign approved by C (incl. prev/next-day arrows and first-available-date fallback): single responsive
   page; phone layout has bottom tab bar, recommendation card first, then tide curve, calendar, 7-day
   list; desktop is two columns. Chart redrawn at true pixel width (readable text on phones), high/low
   labels and "now" marker; calendar cells show the daily range number (not colour alone); 7-day
