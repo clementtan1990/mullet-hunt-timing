@@ -101,5 +101,8 @@ if '--offline' not in __import__('sys').argv:
   official.update(fetch_current(now))
   cache.write_text(json.dumps(official,sort_keys=True))
  except Exception as e: errors.append('Official source unavailable: '+str(e))
-(ROOT/'docs/data.json').write_text(json.dumps(dict(total_records=len(r),species_counts=dict(Counter(x['species'] for x in r)),research=research,extrema=series,official=official,manual=manual,errors=errors,validation=validation,updated=d.datetime.now(TZ).isoformat())))
+rules=None
+try: rules=json.loads((DATA/'model_rules.json').read_text())
+except (OSError,ValueError): errors.append('model_rules.json missing or unreadable; dashboard uses built-in defaults')
+(ROOT/'docs/data.json').write_text(json.dumps(dict(rules=rules,total_records=len(r),species_counts=dict(Counter(x['species'] for x in r)),research=research,extrema=series,official=official,manual=manual,errors=errors,validation=validation,updated=d.datetime.now(TZ).isoformat())))
 print('Built',len(r),'records;',len(series),'harmonic extrema;',len(official),'official extrema')

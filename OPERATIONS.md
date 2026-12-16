@@ -11,3 +11,9 @@ The daily workflow attempts to fetch MSS monthly high/low predictions and preser
 
 ## Refresh and diagnose
 Commit changes to main; Actions > Rebuild Tide Lab shows build logs and deployment. Manual refresh: Run workflow. Check logs for number of records, official extrema, harmonic extrema and validation warnings. The site publishes aggregates only; older deployments may have published individual rows. No editing or upload functionality exists on the dashboard. If a source fails, do not replace missing predictions with synthetic data. Verify newly imported values against source and check the source license before distributing.
+
+## Field sessions and trip planning
+Log every session, including blanks, in `data/sessions.csv` and `data/observations.csv` (columns in `field_notes/README.md`); landed fish go in `catches.csv` with the same session_id. Run `python src/field_analysis.py` to validate and summarise. Plan with `python src/trip_plan.py --outlook 14` or `python src/trip_plan.py YYYY-MM-DD`. These files are not shown on the dashboard. Note that this repository is public.
+
+## Window rules
+Edit `data/model_rules.json` (anchors, regime thresholds, daylight planning hours) to recalibrate; the dashboard picks them up on the next build and `src/trip_plan.py` uses them immediately. Record the reasons in `knowledge/decision_log.md`. Window logic is duplicated in `src/tidelib.py` and `docs/index.html`: keep them in step.

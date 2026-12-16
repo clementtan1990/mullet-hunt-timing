@@ -1,0 +1,19 @@
+# Decision log
+
+Dated record of modelling, data and dashboard decisions, and discrepancies found.
+
+- **2026-12-16** — Guide agent created (`.claude/agents/dsm-guide.md`). ChatGPT handoff archived
+  verbatim in `knowledge/handoff_chatgpt_2026-12.md`.
+- **2026-12-16** — Window rules moved from hard-coded JS into `data/model_rules.json`; `build.py`
+  publishes them as `rules` in `docs/data.json`; dashboard falls back to built-in defaults.
+  Values unchanged (still provisional, unfitted). Python port in `src/tidelib.py` verified to give
+  identical windows to the dashboard for 16/21/24/30 Dec 2026.
+- **2026-12-16** — Prospective field logging added: `data/sessions.csv` (one row per session,
+  blanks included) and `data/observations.csv` (30-min intervals). Not published on the dashboard.
+- **2026-12-16** — Observed: repository is **public**, so `data/catches.csv` (precise times and
+  locations for C and M) is publicly visible despite handoff §14 ("do not publish precise catch
+  histories without contributor consent"). Raised with C; no data moved.
+- **2026-12-16** — Observed: last committed `docs/data.json` has 0 calculated (harmonic) extrema;
+  Actions build needs checking for whether pyTMD validation passes online.
+- **2026-12-16** — Note: C001 (C, milkfish 14:25) and M028 (M, DSM 12:47) are both St John's on
+  19 Sep 2025 — separate angler sessions on the same day.
