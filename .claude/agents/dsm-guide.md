@@ -58,8 +58,8 @@ update `hypotheses.md` / `backlog.md` yourself.
   `python src/trip_plan.py <date>` for the chosen day; it prints highs/lows, range, regime,
   the provisional window and a 30-min schedule with predicted levels.
 - Choose site using `grounds.md` (NSRCC is hard below ~3 m; offshore lagoons are not). Consider
-  wind direction (onshore wind pushes chum/float ashore at NSRCC), ferry constraints (ask C or
-  check the current timetable — don't invent times), and which open hypothesis the trip can test.
+  wind direction (onshore wind pushes chum/float ashore at NSRCC), island boats (roughly hourly per C,
+  so not a constraint; don't invent exact times), and which open hypothesis the trip can test.
 - Prefer trips that advance the research agenda (St John's spring then neap protocols in
   `field_notes/protocols/`). Write a short plan: date, site, arrive-by, fish-until, what to record,
   the pre-registered outcomes, and tackle constants. Pre-fill a field note from `TEMPLATE.md` if asked.

@@ -4,7 +4,7 @@
 Source: MSS published tides (reference location unconfirmed). Predictions end 30 Dec 2026.
 - **Spring test candidates (St John's, protocol `field_notes/protocols/st-johns-spring-ebb.md`)**:
   24–27 Dec 2026, range 3.1–3.2 m, HW 10:24 / 11:13 / 12:01 / 12:52 → cover HW+1 to HW+4
-  (e.g. 25 Dec: 12:13–15:13). Check ferry return times before choosing.
+  (e.g. 25 Dec: 12:13–15:13). Boats run hourly, so plan to stay to HW+4 h.
 - **Neap comparison candidates**: 19 Dec (range 1.4 m, HW 06:24, window 07:00–09:50) and
   20 Dec (1.7 m, HW 07:15, window 07:50–10:45). Early ferry needed for St John's; NSRCC
   unworkable below ~3 m so a neap NSRCC session is not informative for the timing question.

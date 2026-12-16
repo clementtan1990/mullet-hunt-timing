@@ -15,7 +15,7 @@ fine-grained spot details (exact pockets, access paths) vague here if they shoul
 ## Southern Islands (offshore research universe; pooled for now)
 | Site | Status | Notes |
 |---|---|---|
-| St John's swimming lagoon | Established DSM + milkfish (C: 2 milkfish; M: DSM 2021, 2025) | C blank ×2 around spring HW; latest HW ~11:00, left 12:50, few halfbeaks. **Priority test site.** Avoid western reef (marine park). Ferry timing constrains windows — check current timetable before planning. |
+| St John's swimming lagoon | Established DSM + milkfish (C: 2 milkfish; M: DSM 2021, 2025) | C blank ×2 around spring HW; latest HW ~11:00, left 12:50, few halfbeaks. **Priority test site.** Avoid western reef (marine park). Boats run roughly hourly (C), so ferries don't constrain windows; plan to stay to the window's end. |
 | Lazarus mainland-facing lagoon | Established (M 2021 ×4) | |
 | Seringat north half-moon lagoon | Established (DSMH) | No records in database yet |
 | Kusu north lagoon | Established (M 2021 ×3, recorded as "Kusu") | |

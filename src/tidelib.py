@@ -26,7 +26,7 @@ DEFAULT_RULES = {
         {'range': 3.0, 'from': 2.0, 'to': 3.5},
     ],
     'regime_thresholds': {'neap_below': 2.0, 'spring_from': 2.5},
-    'planning_hours': {'from': 7, 'to': 19, 'min_window_h': 0.5},
+    'planning_hours': {'mode': 'daylight', 'from': 7, 'to': 19, 'min_window_h': 0.5},
 }
 
 
@@ -110,6 +110,34 @@ class Series:
         return best
 
 
+LAT, LON = 1.29, 103.85  # Singapore
+
+
+def sun_times(date):
+    """Sunrise/sunset (SGT datetimes) by the sunrise equation; mirrors sunTimes() in docs/index.html."""
+    t0 = d.datetime.combine(date, d.time(), TZ)
+    jd = t0.timestamp() / 86400 + 2440587.5
+    n = math.ceil(jd - 2451545 + .0008)
+    js = n - LON / 360
+    M = (357.5291 + .98560028 * js) % 360
+    r = math.radians
+    C = 1.9148 * math.sin(r(M)) + .02 * math.sin(r(2 * M)) + .0003 * math.sin(r(3 * M))
+    L = (M + C + 180 + 102.9372) % 360
+    jt = 2451545 + js + .0053 * math.sin(r(M)) - .0069 * math.sin(r(2 * L))
+    dec = math.asin(math.sin(r(L)) * math.sin(r(23.4397)))
+    w = math.degrees(math.acos((math.sin(r(-.833)) - math.sin(r(LAT)) * math.sin(dec)) / (math.cos(r(LAT)) * math.cos(dec))))
+    at = lambda j: d.datetime.fromtimestamp((j - 2440587.5) * 86400, TZ)
+    return at(jt - w / 360), at(jt + w / 360)
+
+
+def plan_bounds(date, rules):
+    ph = rules['planning_hours']
+    if ph.get('mode') == 'daylight':
+        return sun_times(date)
+    t0 = d.datetime.combine(date, d.time(), TZ)
+    return t0 + ph['from'] * H, t0 + ph['to'] * H
+
+
 def regime(r, rules):
     th = rules['regime_thresholds']
     return 'Neap-like' if r < th['neap_below'] else 'Intermediate' if r < th['spring_from'] else 'Spring-like'
@@ -152,8 +180,9 @@ def day_summary(date, series, rules=None):
     for e, nxt in zip(events, events[1:]):
         if e[2] != 'H' or nxt[2] != 'L' or e[0] < t0 - 4 * H or e[0] >= t0 + 24 * H:
             continue
-        a = max(t0 + ph['from'] * H, e[0] + rule['from'] * H)
-        b = min(t0 + ph['to'] * H, e[0] + rule['to'] * H, nxt[0])
+        pa, pb = plan_bounds(date, rules)
+        a = max(pa, e[0] + rule['from'] * H)
+        b = min(pb, e[0] + rule['to'] * H, nxt[0])
         a, b = _round5(a, True), _round5(b, False)
         if (b - a) / H < ph['min_window_h']:
             continue
@@ -164,7 +193,7 @@ def day_summary(date, series, rules=None):
                         'low_time': nxt[0], 'low_h': nxt[1],
                         'h_start': p['h'], 'h_end': q['h'],
                         'rate': (q['h'] - p['h']) / ((b - a) / H)})
-    return {'date': date, 'events': daily, 'low': low, 'high': high, 'range': rng,
+    return {'date': date, 'sun': sun_times(date), 'events': daily, 'low': low, 'high': high, 'range': rng,
             'regime': regime(rng, rules), 'rule': rule, 'windows': windows, 'pts': pts}
 
 

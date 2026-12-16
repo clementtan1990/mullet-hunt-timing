@@ -43,9 +43,10 @@ def plan_day(date, sources, rules, proto):
         v = CALC_REPORT['holdout_2021']
         print(f"  (check vs published 2021 table: avg timing error {v['time_mae_min']} min, avg height error {v['height_mae_m']} m)")
     print('High/low tides: ' + ', '.join(f"{clock(t)} {c} {h:.1f} m" for t, h, c in x['events']))
+    print(f"Daylight: sunrise {clock(x['sun'][0])}, sunset {clock(x['sun'][1])}")
     print(f"Daily range {x['range']:.1f} m ({x['low']:.1f} to {x['high']:.1f} m) -> {x['regime']}")
     print(f"Provisional rule: start HW+{x['rule']['from']:.1f} h, end HW+{x['rule']['to']:.1f} h "
-          f"(clipped to {rules['planning_hours']['from']:02d}:00-{rules['planning_hours']['to']:02d}:00 and next low)")
+          f"(clipped to {'daylight' if rules['planning_hours'].get('mode') == 'daylight' else 'planning hours'} and next low)")
     if not x['windows']:
         print('Suggested window: none inside daylight planning hours.')
     for w in x['windows']:
