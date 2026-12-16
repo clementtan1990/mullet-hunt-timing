@@ -50,8 +50,8 @@ _None yet._
 ## Prospective / field evidence so far
 | Session | Regime | Coverage vs window | Result | Bearing |
 |---|---|---|---|---|
-| C-2026-10-13-StJohns | no tide data in repo (reported as spring HW) | unknown | Blank, no DSM seen | None until tide data + times obtained |
-| C-2026-12-10-StJohns | Spring-like (2.5 m, borderline), HW 11:15 | Ended before 12:50; window 12:40–14:45 → **window essentially not fished** | Blank, no DSM, hardly any halfbeaks | Consistent with U1 but **not a test of it**; low halfbeaks hints at low general availability (U7) |
+| C-2026-10-13-StJohns | no tide data in repo (reported as spring HW) | Fished ~10:00–12:30; HW-relative coverage unknown | Blank, no DSM seen | None until tide data + times obtained |
+| C-2026-12-10-StJohns | Spring-like (2.5 m, borderline), HW 11:15 | Fished ~10:00–12:30 = HW−1.25 to HW+1.25 h; window 12:40–14:45 → **window not fished** | Blank, no DSM, hardly any halfbeaks | Consistent with U1 but **not a test of it**; low halfbeaks hints at low general availability (U7) |
 
 ## Change log
 - 2026-12-16 — Logged two St John's blanks (13 Oct, 10 Dec 2026). No tier changes.

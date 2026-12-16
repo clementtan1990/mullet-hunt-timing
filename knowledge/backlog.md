@@ -15,7 +15,7 @@ Source: MSS published tides (reference location unconfirmed). Predictions end 30
 - [ ] T2 Re-verify the 2021 daily ranges in `data/daily_ranges.csv` against original sources.
 - [ ] T3 Re-validate C's 2025 tide estimates (previously Tanjong Changi reference).
 - [x] T4 C's two blank St John's sessions logged (13 Oct 2026, 10 Dec 2026).
-- [ ] T4b Get fishing start/end times (and rods) for both blanks; confirm 13 Oct year = 2026.
+- [x] T4b Times for both blanks ~10:00–12:30; 13 Oct year 2026 confirmed. (Rods not recorded; assumed 1 in rod-hours.)
 - [ ] T4c Obtain published tide predictions for October 2026 (only Dec 2026 is cached) so
       the 13 Oct blank gets tide context — same source/station as the forecast cache.
 - [ ] T5 Confirm MSS station identity and vertical datum; check redistribution terms.
