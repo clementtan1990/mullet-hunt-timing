@@ -64,10 +64,18 @@ def validate(sessions, obs):
         if s.get('angler') not in ('C', 'M'):
             problems.append(f'{sid}: angler must be C or M')
         try:
+            d.date.fromisoformat(s.get('date', ''))
+        except ValueError:
+            problems.append(f'{sid}: bad date (use YYYY-MM-DD)')
+            continue
+        if not s.get('start_sgt') or not s.get('end_sgt'):
+            problems.append(f'{sid}: start/end fishing time not recorded (effort unknown; excluded from rod-hour rates)')
+            continue
+        try:
             if at(s['date'], s['end_sgt']) <= at(s['date'], s['start_sgt']):
                 problems.append(f'{sid}: end before start')
-        except (ValueError, KeyError, TypeError):
-            problems.append(f'{sid}: bad date/start/end (use YYYY-MM-DD and HH:MM)')
+        except (ValueError, TypeError):
+            problems.append(f'{sid}: bad start/end (use HH:MM)')
     for o in obs:
         if o.get('session_id') not in ids:
             problems.append(f"observation {o.get('time_sgt')} refers to unknown session {o.get('session_id')}")
@@ -94,20 +102,26 @@ def analyse(sessions, obs, catches, sources, rules):
     for s in sessions:
         sid = s['session_id']
         try:
-            t0, t1 = at(s['date'], s['start_sgt']), at(s['date'], s['end_sgt'])
+            date = d.date.fromisoformat(s['date'])
         except (ValueError, TypeError):
             continue
-        hours = (t1 - t0) / H
+        try:
+            t0, t1 = at(s['date'], s['start_sgt']), at(s['date'], s['end_sgt'])
+            hours = (t1 - t0) / H
+        except (ValueError, TypeError):
+            t0 = t1 = None  # effort unknown: session still counts as evidence
+            hours = None
         rods = max(1.0, num(s.get('rods'), 1))
-        label, series, day = first_available(t0.date(), sources, rules)
-        hw = series.nearest_high(t0 + (t1 - t0) / 2) if series else None
+        label, series, day = first_available(date, sources, rules)
+        mid = t0 + (t1 - t0) / 2 if t0 else d.datetime.combine(date, d.time(12), TZ)
+        hw = series.nearest_high(mid) if series else None
         n_dsm = int(num(s.get('landed_dsm'))) or sum(c['species'] == 'DSM' for c in landed[sid])
         n_mf = int(num(s.get('landed_milkfish'))) or sum(c['species'] == 'Milkfish' for c in landed[sid])
         row = {
             'session': sid, 'date': s['date'], 'location': s['location'], 'angler': s['angler'],
-            'start': s['start_sgt'], 'end': s['end_sgt'], 'hours': hours, 'rod_hours': hours * rods,
+            'start': s['start_sgt'], 'end': s['end_sgt'], 'hours': hours, 'rod_hours': hours * rods if hours is not None else None,
             'regime': day['regime'] if day else 'no tide data', 'range': day['range'] if day else None,
-            'hw': hw[1].strftime('%H:%M') if hw else '', 'hw_rel': (((t0 - hw[1]) / H), ((t1 - hw[1]) / H)) if hw else None,
+            'hw': hw[1].strftime('%H:%M') if hw else '', 'hw_rel': (((t0 - hw[1]) / H), ((t1 - hw[1]) / H)) if hw and t0 else None,
             'landed_dsm': n_dsm, 'landed_mf': n_mf, 'bites': int(num(s.get('bites'))), 'hookups': int(num(s.get('hookups'))),
             'dsm_seen': s.get('adult_dsm_seen', ''), 'halfbeak': s.get('halfbeak_level', ''),
             'windows': day['windows'] if day else [], 'source': label or '',
@@ -148,15 +162,16 @@ def report(rows, bins, problems):
     for r in rows:
         rel = f"{r['hw_rel'][0]:+.1f} to {r['hw_rel'][1]:+.1f}" if r['hw_rel'] else '—'
         rng = f" ({r['range']:.1f} m)" if r['range'] is not None else ''
-        out.append(f"| {r['session']} | {r['location']} | {r['regime']}{rng} | {r['hw'] or '—'} | {rel} | {r['rod_hours']:.1f} | "
+        rh = f"{r['rod_hours']:.1f}" if r['rod_hours'] is not None else '?'
+        out.append(f"| {r['session']} | {r['location']} | {r['regime']}{rng} | {r['hw'] or '—'} | {rel} | {rh} | "
                    f"{r['bites']} | {r['hookups']} | {r['landed_dsm']} | {r['landed_mf']} | {r['dsm_seen'] or '—'} | {r['halfbeak'] or '—'} |")
-    out += ['', '## Totals by regime', '', '| Regime | Sessions | Blank sessions | Rod-hours | DSM landed | DSM per rod-hour |', '|---|---|---|---|---|---|']
+    out += ['', '## Totals by regime', '', '| Regime | Sessions | Blank sessions | Rod-hours (known) | DSM landed | DSM per rod-hour |', '|---|---|---|---|---|---|']
     agg = defaultdict(lambda: [0, 0, 0.0, 0])
     for r in rows:
         a = agg[r['regime']]
-        a[0] += 1; a[1] += (r['landed_dsm'] + r['landed_mf']) == 0; a[2] += r['rod_hours']; a[3] += r['landed_dsm']
+        a[0] += 1; a[1] += (r['landed_dsm'] + r['landed_mf']) == 0; a[2] += r['rod_hours'] or 0; a[3] += r['landed_dsm']
     for k, (n, blank, rh, dsm) in agg.items():
-        out.append(f"| {k} | {n} | {blank} | {rh:.1f} | {dsm} | {dsm / rh if rh else 0:.2f} |")
+        out.append(f"| {k} | {n} | {blank} | {rh:.1f} | {dsm} | {f'{dsm / rh:.2f}' if rh else '—'} |")
     for reg, b in bins.items():
         out += ['', f'## {reg}: observations relative to high water', '',
                 '| HW + h | Intervals | Sessions | Adult DSM seen (share of intervals) | Bites | Hookups | Landed |', '|---|---|---|---|---|---|---|']

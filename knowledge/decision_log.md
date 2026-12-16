@@ -17,3 +17,9 @@ Dated record of modelling, data and dashboard decisions, and discrepancies found
   Actions build needs checking for whether pyTMD validation passes online.
 - **2026-12-16** — Note: C001 (C, milkfish 14:25) and M028 (M, DSM 12:47) are both St John's on
   19 Sep 2025 — separate angler sessions on the same day.
+- **2026-12-16** — C's standing instruction: log all observations C reports into the repository
+  (sessions/observations/catches CSVs + field note), then commit and push. Recorded in CLAUDE.md and
+  the agent definition.
+- **2026-12-16** — Logged blanks C-2026-10-13-StJohns and C-2026-12-10-StJohns with blank start/end
+  times (not supplied). `field_analysis.py` now accepts sessions with unknown effort: they count as
+  sessions, not in rod-hour rates.

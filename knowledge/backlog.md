@@ -14,8 +14,10 @@ Source: MSS published tides (reference location unconfirmed). Predictions end 30
       and datum; process RSYC 2023, Raffles 2022, RSYC West Coast 2025 PDFs. Never mix stations.
 - [ ] T2 Re-verify the 2021 daily ranges in `data/daily_ranges.csv` against original sources.
 - [ ] T3 Re-validate C's 2025 tide estimates (previously Tanjong Changi reference).
-- [ ] T4 Dates of C's two blank St John's spring-HW sessions → log in `data/sessions.csv`
-      (times known for the latest: HW ~11:00, left 12:50; date needed).
+- [x] T4 C's two blank St John's sessions logged (13 Oct 2026, 10 Dec 2026).
+- [ ] T4b Get fishing start/end times (and rods) for both blanks; confirm 13 Oct year = 2026.
+- [ ] T4c Obtain published tide predictions for October 2026 (only Dec 2026 is cached) so
+      the 13 Oct blank gets tide context — same source/station as the forecast cache.
 - [ ] T5 Confirm MSS station identity and vertical datum; check redistribution terms.
 - [ ] T6 Check whether the Actions build produces harmonic extrema (pyTMD) and validation numbers.
 - [ ] T7 Extend tide coverage beyond the current month (official fetch only gets the live month).

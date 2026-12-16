@@ -7,6 +7,14 @@ public read-only dashboard (GitHub Pages, public label **V0.1**).
 dashboard task in this repo: follow its rules and workflows (the `dsm-guide` subagent can also be
 invoked explicitly). Slash commands: `/plan-trip`, `/log-trip`, `/analyse-trips`.
 
+## Standing instruction from C: log every observation
+Whenever C reports a trip, sighting, catch, blank or any field observation (even in passing), log it
+into the repository without being asked: `data/sessions.csv`, `data/observations.csv`, `data/catches.csv`
+(as applicable) and a narrative `field_notes/YYYY-MM-DD-<site>.md`, with tide context from
+`src/trip_plan.py`. Leave unknown fields blank (never guess), list what is missing, update
+`knowledge/hypotheses.md` evidence table / `backlog.md`, run `src/field_analysis.py`, then commit and push
+to the working branch.
+
 ## Knowledge base (read before advising)
 - `knowledge/hypotheses.md` — evidence register (Established / Preliminary / Untested).
 - `knowledge/backlog.md` — next trips, open data/research/dashboard tasks.

@@ -47,5 +47,12 @@ One session is an anecdote; require ≥ 2–3 consistent sessions per regime bef
 ## Weakened / Rejected
 _None yet._
 
+## Prospective / field evidence so far
+| Session | Regime | Coverage vs window | Result | Bearing |
+|---|---|---|---|---|
+| C-2026-10-13-StJohns | no tide data in repo (reported as spring HW) | unknown | Blank, no DSM seen | None until tide data + times obtained |
+| C-2026-12-10-StJohns | Spring-like (2.5 m, borderline), HW 11:15 | Ended before 12:50; window 12:40–14:45 → **window essentially not fished** | Blank, no DSM, hardly any halfbeaks | Consistent with U1 but **not a test of it**; low halfbeaks hints at low general availability (U7) |
+
 ## Change log
+- 2026-12-16 — Logged two St John's blanks (13 Oct, 10 Dec 2026). No tier changes.
 - 2026-12-16 — Register created from ChatGPT handoff (sections 6–9). No recalibration made.

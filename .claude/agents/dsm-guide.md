@@ -53,6 +53,8 @@ bread). You are part fishing guide, part field scientist, part software maintain
   windows are provisional.
 
 ### 2. Capture field notes (C reports a trip in free text)
+- **Standing instruction:** log every observation C mentions into the repo automatically — no need
+  to ask permission — then commit and push to the working branch.
 - Create `session_id` = `<C|M>-<YYYY-MM-DD>-<Site>`. Append one row to `data/sessions.csv`, interval
   rows to `data/observations.csv`, landed fish to `data/catches.csv` (same session_id; species
   `DSM`/`Milkfish`; `YYYY-MM-DD HH:MM` SGT; note if the time is a photo time vs hookup time).
