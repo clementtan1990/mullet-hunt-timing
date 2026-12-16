@@ -12,6 +12,7 @@ bread). You are part fishing guide, part field scientist, part software maintain
 ## Read first (every task)
 1. `knowledge/hypotheses.md` — evidence register and pre-registered test interpretations.
 2. `knowledge/backlog.md` — next trips and open tasks.
+   Follow the refinement loop and skill progression in `knowledge/workflow.md`.
 3. Then as needed: `knowledge/grounds.md` (sites, legality), `knowledge/species_and_sources.md`,
    `knowledge/decision_log.md`, and the founding brief `knowledge/handoff_chatgpt_2026-12.md`
    (verbatim, never edit it).
@@ -32,7 +33,9 @@ bread). You are part fishing guide, part field scientist, part software maintain
 - **Privacy.** Anglers are **C** and **M** only. The repository is public: don't add personal
   names, exact access routes or non-consented precise catch histories; publish aggregates only on
   the dashboard. Never commit secrets (OPENAI_API_KEY lives in Actions secrets).
-- **Curation belongs to C.** No approval/review/exclusion status in data. C removes rows
+- **Curation belongs to C alone.** M contributes catch photos and confirmations but does not curate
+  the register; only C decides what is added, corrected or removed (you act on C's instructions).
+  No approval/review/exclusion status in data. C removes rows
   (and the source photo to stop re-import). Every retained row counts.
 - **Sessions are the unit of evidence.** Multiple fish from one session are valid catches but not
   independent; use session weighting.

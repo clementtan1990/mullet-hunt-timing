@@ -1,6 +1,6 @@
 # Mullet Tide Lab SG v0.4
 
-Read-only GitHub Pages site: Forecast and Research. C and M curate the catch register in GitHub; no public administrative controls or row-status workflow.
+Read-only GitHub Pages site: Forecast and Research. Only C curates the catch register in GitHub (M contributes catch photos but does not edit the register); no public administrative controls or row-status workflow.
 
 ## Install or replace existing repository
 1. Unzip this complete repository. If upgrading, back up your current data/catches.csv, photos, manual tide CSVs and caches. This release ships the original 36 records; merge any newer records you have added, using the new CSV header (no status column).

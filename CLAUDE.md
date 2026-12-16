@@ -18,6 +18,7 @@ into the repository without being asked: `data/sessions.csv`, `data/observations
 to the working branch.
 
 ## Knowledge base (read before advising)
+- `knowledge/workflow.md` — how C, the guide, the subagents and Actions work together (the refinement loop).
 - `knowledge/hypotheses.md` — evidence register (Established / Preliminary / Untested).
 - `knowledge/backlog.md` — next trips, open data/research/dashboard tasks.
 - `knowledge/grounds.md` — sites and legal no-go areas.
@@ -26,7 +27,7 @@ to the working branch.
 - `knowledge/handoff_chatgpt_2026-12.md` — founding brief, verbatim; do not edit.
 
 ## Data
-- `data/catches.csv` — master catch register (C curates; no status/approval column; anglers C/M only).
+- `data/catches.csv` — master catch register, curated **only by C** (M contributes photos/confirmations but does not curate); no status/approval column; anglers C/M only.
 - `data/sessions.csv`, `data/observations.csv` — prospective field sessions incl. blanks.
 - `data/model_rules.json` — provisional window rules (used by dashboard and `src/trip_plan.py`).
 - `data/official_mss_cache.json` — published tide predictions cache (forecast source #1).

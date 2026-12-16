@@ -43,3 +43,4 @@ Dated record of modelling, data and dashboard decisions, and discrepancies found
   interpretation and recommendations. Tide refresh stays in the build pipeline (no agent).
 - **2026-12-16** — Note: scheduled Actions runs start hours late (e.g. 12:20 UTC vs 01:15 UTC cron) —
   GitHub schedule delay, not a failure.
+- **2026-12-16** — Correction from C: only C curates `data/catches.csv`; M is a contributor, not a curator. README (inherited text said "C and M curate"), OPERATIONS, CLAUDE.md and the guide agent updated.
