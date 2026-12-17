@@ -1,6 +1,7 @@
 # Backlog & next trips
 
-## Next trips (generated with `python src/trip_plan.py --outlook 18` on 2026-12-16)
+## Next trips
+**Paused by C on 2026-12-17: don't plan or propose trips until C says otherwise.** (generated with `python src/trip_plan.py --outlook 18` on 2026-12-16)
 Source: MSS published tides (reference location unconfirmed). Predictions end 30 Dec 2026.
 - **Spring test candidates (St John's, protocol `field_notes/protocols/st-johns-spring-ebb.md`)**:
   24–27 Dec 2026, range 3.1–3.2 m, HW 10:24 / 11:13 / 12:01 / 12:52 → cover HW+1 to HW+4

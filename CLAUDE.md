@@ -17,6 +17,9 @@ into the repository without being asked: `data/sessions.csv`, `data/observations
 `knowledge/hypotheses.md` evidence table / `backlog.md`, run `src/field_analysis.py`, then commit and push
 to the working branch.
 
+## Trip planning paused (C, 2026-12-17)
+Don't plan trips or prompt C to plan one until C says otherwise. Still log any observation C reports.
+
 ## Knowledge base (read before advising)
 - `knowledge/workflow.md` — how C, the guide, the subagents and Actions work together (the refinement loop).
 - `knowledge/hypotheses.md` — evidence register (Established / Preliminary / Untested).
