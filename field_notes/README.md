@@ -16,6 +16,11 @@ Then run `python src/field_analysis.py`.
 > This repository is public. Field notes are visible to anyone. Keep exact access routes and
 > anything about other people out of the notes, or move notes to a private location.
 
+## Reports from other anglers
+Catches reported by anyone other than C or M get a narrative note only (`YYYY-MM-DD-<site>.md`, no
+session_id) and a line in the third-party table in `knowledge/hypotheses.md`. They stay out of the CSVs
+and don't count as evidence. No names or exact coordinates.
+
 ## session_id
 `<angler>-<YYYY-MM-DD>-<site>`, e.g. `C-2026-12-25-StJohns`. Second visit same day: add `-2`.
 
