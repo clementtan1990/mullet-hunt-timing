@@ -30,7 +30,7 @@ Don't plan trips or prompt C to plan one until C says otherwise. Still log any o
 - `knowledge/handoff_chatgpt_2026-12.md` — founding brief, verbatim; do not edit.
 
 ## Data
-- `data/catches.csv` — master catch register, curated **only by C** (M contributes photos/confirmations but does not curate); no status/approval column; anglers C/M only.
+- `data/catches.csv` — master catch register, curated **only by C** (M contributes photos/confirmations but does not curate); no status/approval column; anglers C, M, and other anglers as O1, O2, … (C, 2026-12-29: their real catches count as evidence; no names in the repo).
 - `data/sessions.csv`, `data/observations.csv` — prospective field sessions incl. blanks.
 - `data/model_rules.json` — provisional window rules (used by dashboard and `src/trip_plan.py`).
 - `data/official_mss_cache.json` — published tide predictions cache (forecast source #1).

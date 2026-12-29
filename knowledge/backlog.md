@@ -29,8 +29,8 @@ Source: MSS published tides (reference location unconfirmed). Predictions end 30
 - [x] T7 Coverage beyond the current month comes from calculated tides; local tools and offline
       builds now use them too (pip install -r requirements.txt). Published table remains first choice.
 - [ ] T8 Test live photo ingestion with OPENAI_API_KEY.
-- [ ] T10 Changi third-party report (23 Dec 2026): if possible, get fishing start/end, bait/rig, wind and
-      the companion's catch times. Field note only; never in catches.csv (not C/M).
+- [ ] T10 Changi 23 Dec 2026 (O1/O2): if possible, get fishing start/end and rods (effort), bait/rig,
+      wind, and O2's catch times and exact count. Times would let O2's fish enter catches.csv.
 - [ ] T9 Decide on privacy: public repo exposes per-catch times/locations.
 
 ## Research tasks
@@ -38,7 +38,7 @@ Source: MSS published tides (reference location unconfirmed). Predictions end 30
 - [ ] R2 Obtain MPA tidal-stream data for a station near St John's for U6.
 - [ ] R3 Milkfish behaviour literature.
 - [ ] R4 Scout new sheltered sandy pockets (Changi, Southern Islands) with the habitat checklist.
-      Lead: Changi east-coast boardwalk by a canal mouth (third-party catches 23 Dec 2026).
+      Lead: Changi east-coast boardwalk by a canal mouth (O1/O2 catches 23 Dec 2026).
 
 ## Dashboard tasks
 - [ ] D1 Research tab: show prospective-session evidence (aggregates only) once data exists.

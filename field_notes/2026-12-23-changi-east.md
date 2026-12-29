@@ -1,8 +1,9 @@
-# 2026-12-23 Changi east coast: third-party report (not C or M)
+# 2026-12-23 Changi east coast — O1 and O2 (other anglers)
 
-session_id: none, because this was **not a C or M session**. It is kept out of `sessions.csv` and
-`catches.csv`, which only hold C and M records. Reported to C on 2026-12-29 by another angler,
-with two photos and a map pin. Names and the exact coordinates are left out of the public repo on purpose.
+session_ids: `O1-2026-12-23-Changi` (2 DSM, timed, in catches.csv as O1-001 and O1-002) and
+`O2-2026-12-23-Changi` (about 5–6 DSM, untimed, count in session notes only).
+Reported to C on 2026-12-29 by O1, with two photos and a map pin. These are real catches and count as
+evidence (C's decision). Names and exact coordinates are left out of the public repo.
 
 ## Where
 Changi east coast: a wooden boardwalk/deck on the shore near a canal mouth with two groynes.
@@ -22,18 +23,19 @@ Fished from the deck. Habitat checklist not yet scored (needs a visit by C).
 
 - Both photos look like DSM (yellow tail and fins, diamond-pattern scales); one shows a small hook in the mouth.
 - Photo time is not necessarily hookup time (could be a few minutes later).
-- A companion angler reportedly caught **about 5 or 6** more, on both the incoming and the outgoing tide.
+- O2 reportedly caught **about 5 or 6** more, on both the incoming and the outgoing tide.
   There are no photos or times for these, so they're a rough count only.
 
 ## Missing (ask if possible)
 Start/end of fishing (effort) · number of rods · bait (bread?) and rig · chum · wind and sea state ·
 whether DSM were visible and when activity started or stopped · halfbeaks · bites and fish lost ·
-times of the companion's fish.
+times and exact count of O2's fish.
 
-## Bearing on the hypotheses (anecdote only: not counted as evidence)
-- One fish at about HW+2 h on a spring day fits the delayed-spring-window idea (U1), and the late-flood
-  fish fits "DSM can be caught on both tides" (E1). But this is a third-party, catch-only report
-  with no effort data, at a mainland site on an unconfirmed tide reference.
-- It mainly shows **a productive mainland spot on a spring day** that's worth scouting (R4), and a
+## Bearing on the hypotheses
+- **E1 (both tides):** supported. Fish came on the late flood and on the ebb, by O1's timed photos and O2's account.
+- **U1 (later window on spring tides):** one timed fish at about HW+2 h on a spring day fits, but with no
+  effort data and O2's fish untimed, it can't show that the window is *better* than other times.
+- Mainland site on an unconfirmed tide reference, so it's kept separate from the offshore pool.
+- It also shows **a productive mainland spot on a spring day** that's worth scouting (R4), and a
   good place to try the 30-minute protocol if St John's keeps blanking.
 - Risk: Changi East and North reclamation and works nearby (a construction site is visible behind the shore).

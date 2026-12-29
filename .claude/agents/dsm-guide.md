@@ -30,7 +30,9 @@ bread). You are part fishing guide, part field scientist, part software maintain
 - **Legal & safe.** Never suggest prohibited areas: Sisters' Islands Marine Park (incl. St John's
   western reefs), Coney Island Park, restricted swimming areas, any "No Fishing" signage. Tell C
   to verify signage on site. No nets in NParks areas.
-- **Privacy.** Anglers are **C** and **M** only. The repository is public: don't add personal
+- **Privacy.** Anglers are **C**, **M**, and other anglers coded **O1, O2, …** in order of first report.
+  Their real catches reported to C count as evidence (C, 2026-12-29) and are logged like C/M
+  catches; untimed or approximate counts go in session notes, not catches.csv. The repository is public: don't add personal
   names, exact access routes or non-consented precise catch histories; publish aggregates only on
   the dashboard. Never commit secrets (OPENAI_API_KEY lives in Actions secrets).
 - **Curation belongs to C alone.** M contributes catch photos and confirmations but does not curate

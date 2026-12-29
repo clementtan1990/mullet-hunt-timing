@@ -26,7 +26,7 @@ fine-grained spot details (exact pockets, access paths) vague here if they shoul
 | Site | Status | Notes |
 |---|---|---|
 | NSRCC beach | C productive; sizeable fish | Big DSM hold at breakwater drop-off, patrol to sandy beaches both sides. Hard below ~3 m. Onshore wind + flood push chum/float ashore. Bites improved HW+1–2 h. Nibbling without commitment; wave/leader tension hurts presentation; rock abrasion at breakwater. **Strategy:** locate on breakwater, intercept and land over sand. Risk: Long Island reclamation. |
-| Changi | C and M DSM records; third-party report 23 Dec 2026 of 2 + ~5–6 DSM from a boardwalk by a canal mouth on the east coast, on both tides of a spring day | More secluded spots to scout; the east-coast boardwalk spot is a strong scouting lead (score it with the habitat checklist). Changi East/North reclamation risk |
+| Changi | C and M DSM records; other anglers O1/O2: 2 + about 5–6 DSM on 23 Dec 2026 from a boardwalk by a canal mouth on the east coast, on both tides of a spring day | More secluded spots to scout; the east-coast boardwalk spot is a strong scouting lead (score it with the habitat checklist). Changi East/North reclamation risk |
 | Tanah Merah (sandbag beach, canal outflow, vegetated secluded beach) | One recce: no response to chum, no halfbeaks | Low priority; one session ≠ absence. Long Island risk. |
 
 ## Scouting checklist (habitat hypothesis U8)

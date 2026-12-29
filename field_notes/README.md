@@ -17,9 +17,11 @@ Then run `python src/field_analysis.py`.
 > anything about other people out of the notes, or move notes to a private location.
 
 ## Reports from other anglers
-Catches reported by anyone other than C or M get a narrative note only (`YYYY-MM-DD-<site>.md`, no
-session_id) and a line in the third-party table in `knowledge/hypotheses.md`. They stay out of the CSVs
-and don't count as evidence. No names or exact coordinates.
+Real catches reported to C by other anglers count as evidence (C, 2026-12-29). Log them like C/M
+trips with an angler code `O1`, `O2`, … (assigned in order of first report; C keeps the
+code-to-person key privately, never in the repo). Timed catches go in `catches.csv`; untimed or
+approximate counts go in the session row's notes and the field note. Unreported fields stay blank,
+which means unknown, not zero. No names or exact coordinates.
 
 ## session_id
 `<angler>-<YYYY-MM-DD>-<site>`, e.g. `C-2026-12-25-StJohns`. Second visit same day: add `-2`.
@@ -27,7 +29,7 @@ and don't count as evidence. No names or exact coordinates.
 ## sessions.csv columns
 | column | meaning |
 |---|---|
-| session_id, date, angler (C/M), location | location spelled as in catches.csv (e.g. `St Johns`, `Kusu South`, `NSRCC`) |
+| session_id, date, angler (C, M, O1, O2, …), location | location spelled as in catches.csv (e.g. `St Johns`, `Kusu South`, `NSRCC`) |
 | start_sgt, end_sgt | HH:MM actually fishing (effort). Ferry/travel time excluded |
 | rods | rods actually fishing (effort multiplier) |
 | target | DSM / Milkfish / Both / Scout |
