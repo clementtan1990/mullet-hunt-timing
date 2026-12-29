@@ -16,6 +16,7 @@ This is effort-aware: rates are per rod-hour and per observation interval, so
 blank sessions count. Sessions, not intervals, are the independent unit:
 interval-level summaries are descriptive only.
 """
+import re
 import argparse
 import csv
 import datetime as d
@@ -40,6 +41,15 @@ def read(name):
         return list(csv.DictReader(f))
 
 
+def count(v):
+    """Session count, or None when the field was left blank (unknown, not zero)."""
+    return None if v is None or str(v).strip() == '' else int(num(v))
+
+
+def show(v):
+    return '?' if v is None else v
+
+
 def num(v, default=0.0):
     try:
         return float(v)
@@ -61,8 +71,8 @@ def validate(sessions, obs):
         if sid in ids:
             problems.append(f'duplicate session_id {sid}')
         ids.add(sid)
-        if s.get('angler') not in ('C', 'M'):
-            problems.append(f'{sid}: angler must be C or M')
+        if not re.fullmatch(r'C|M|O\d+', s.get('angler') or ''):
+            problems.append(f'{sid}: angler must be C, M or O1, O2, ... (other anglers)')
         try:
             d.date.fromisoformat(s.get('date', ''))
         except ValueError:
@@ -115,14 +125,14 @@ def analyse(sessions, obs, catches, sources, rules):
         label, series, day = first_available(date, sources, rules)
         mid = t0 + (t1 - t0) / 2 if t0 else d.datetime.combine(date, d.time(12), TZ)
         hw = series.nearest_high(mid) if series else None
-        n_dsm = int(num(s.get('landed_dsm'))) or sum(c['species'] == 'DSM' for c in landed[sid])
-        n_mf = int(num(s.get('landed_milkfish'))) or sum(c['species'] == 'Milkfish' for c in landed[sid])
+        n_dsm = count(s.get('landed_dsm')) or sum(c['species'] == 'DSM' for c in landed[sid]) or count(s.get('landed_dsm'))
+        n_mf = count(s.get('landed_milkfish')) or sum(c['species'] == 'Milkfish' for c in landed[sid]) or count(s.get('landed_milkfish'))
         row = {
             'session': sid, 'date': s['date'], 'location': s['location'], 'angler': s['angler'],
             'start': s['start_sgt'], 'end': s['end_sgt'], 'hours': hours, 'rod_hours': hours * rods if hours is not None else None,
             'regime': day['regime'] if day else 'no tide data', 'range': day['range'] if day else None,
             'hw': hw[1].strftime('%H:%M') if hw else '', 'hw_rel': (((t0 - hw[1]) / H), ((t1 - hw[1]) / H)) if hw and t0 else None,
-            'landed_dsm': n_dsm, 'landed_mf': n_mf, 'bites': int(num(s.get('bites'))), 'hookups': int(num(s.get('hookups'))),
+            'landed_dsm': n_dsm, 'landed_mf': n_mf, 'bites': count(s.get('bites')), 'hookups': count(s.get('hookups')),
             'dsm_seen': s.get('adult_dsm_seen', ''), 'halfbeak': s.get('halfbeak_level', ''),
             'windows': day['windows'] if day else [], 'source': label or '',
         }
@@ -164,14 +174,15 @@ def report(rows, bins, problems):
         rng = f" ({r['range']:.1f} m)" if r['range'] is not None else ''
         rh = f"{r['rod_hours']:.1f}" if r['rod_hours'] is not None else '?'
         out.append(f"| {r['session']} | {r['location']} | {r['regime']}{rng} | {r['hw'] or '—'} | {rel} | {rh} | "
-                   f"{r['bites']} | {r['hookups']} | {r['landed_dsm']} | {r['landed_mf']} | {r['dsm_seen'] or '—'} | {r['halfbeak'] or '—'} |")
-    out += ['', '## Totals by regime', '', '| Regime | Sessions | Blank sessions | Rod-hours (known) | DSM landed | DSM per rod-hour |', '|---|---|---|---|---|---|']
-    agg = defaultdict(lambda: [0, 0, 0.0, 0])
+                   f"{show(r['bites'])} | {show(r['hookups'])} | {show(r['landed_dsm'])} | {show(r['landed_mf'])} | {r['dsm_seen'] or '—'} | {r['halfbeak'] or '—'} |")
+    out += ['', '## Totals by regime', '', '| Regime | Sessions | Blank sessions | Rod-hours (known) | DSM landed | DSM per rod-hour (known effort only) |', '|---|---|---|---|---|---|']
+    agg = defaultdict(lambda: [0, 0, 0.0, 0, 0])
     for r in rows:
         a = agg[r['regime']]
-        a[0] += 1; a[1] += (r['landed_dsm'] + r['landed_mf']) == 0; a[2] += r['rod_hours'] or 0; a[3] += r['landed_dsm']
-    for k, (n, blank, rh, dsm) in agg.items():
-        out.append(f"| {k} | {n} | {blank} | {rh:.1f} | {dsm} | {f'{dsm / rh:.2f}' if rh else '—'} |")
+        a[0] += 1; a[1] += r['landed_dsm'] == 0 and not r['landed_mf']; a[2] += r['rod_hours'] or 0; a[3] += r['landed_dsm'] or 0
+        if r['rod_hours'] is not None: a[4] += r['landed_dsm'] or 0
+    for k, (n, blank, rh, dsm, dsm_known) in agg.items():
+        out.append(f"| {k} | {n} | {blank} | {rh:.1f} | {dsm} | {f'{dsm_known / rh:.2f}' if rh else '—'} |")
     for reg, b in bins.items():
         out += ['', f'## {reg}: observations relative to high water', '',
                 '| HW + h | Intervals | Sessions | Adult DSM seen (share of intervals) | Bites | Hookups | Landed |', '|---|---|---|---|---|---|---|']

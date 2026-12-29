@@ -52,8 +52,10 @@ _None yet._
 |---|---|---|---|---|
 | C-2026-10-13-StJohns | Spring-like (2.6 m, calculated tides), HW 12:18 | Fished ~10:00–12:30 = HW−2.3 to HW+0.2 h; window 13:55–15:45 → **window not fished** | Blank, no DSM seen | Consistent with U1 but **not a test of it** |
 | C-2026-12-10-StJohns | Spring-like (2.5 m, borderline), HW 11:15 | Fished ~10:00–12:30 = HW−1.25 to HW+1.25 h; window 12:40–14:45 → **window not fished** | Blank, no DSM, hardly any halfbeaks | Consistent with U1 but **not a test of it**; low halfbeaks hints at low general availability (U7) |
+| O1/O2-2026-12-23-Changi (other anglers) | Spring-like (2.8 m), HW 09:35 (unconfirmed reference location; Changi times may differ) | Effort not reported. Window 11:20–13:05 | O1: 2 DSM, 09:13 (HW−0.4 h, late flood) and 11:42 (HW+2.1 h, early ebb, **inside the window**). O2: about 5–6 DSM on both tides, untimed | Supports E1 (both tides). One timed fish inside the spring window fits U1 but can't separate it from 'fish all day': no effort or untimed spread. Mainland site, so not pooled with offshore |
 
 ## Change log
+- 2026-12-29 — Changi 23 Dec 2026 (other anglers O1/O2) added as evidence at C's direction; replaces the earlier anecdote entry. Supports E1; no tier changes.
 - 2026-12-16 — P1 evidence updated with calculated-tide matches for all 30 offshore DSM (build output). Tier stays Preliminary.
 - 2026-12-16 — 13 Oct blank given tide context (calculated tides). Both St John's blanks fished only around/before spring HW; neither covered the provisional window. No tier changes.
 - 2026-12-16 — Logged two St John's blanks (13 Oct, 10 Dec 2026). No tier changes.

@@ -1,4 +1,4 @@
-import csv,json,datetime as d,math,urllib.request,os,hashlib,base64
+import csv,json,re,datetime as d,math,urllib.request,os,hashlib,base64
 from pathlib import Path
 from bisect import bisect_right
 ROOT=Path(__file__).resolve().parents[1]; DATA=ROOT/'data'; TZ=d.timezone(d.timedelta(hours=8))
@@ -21,8 +21,8 @@ for p in sorted((ROOT/'photos/inbox').rglob('*')):
  h=hashlib.sha256(p.read_bytes()).hexdigest(); ident='P'+h[:16]
  if any(x['catch_id']==ident for x in r) or str(p.relative_to(ROOT/'photos/inbox')) in seen:continue
  if not key or '--offline' in __import__('sys').argv:continue
- parts=p.relative_to(ROOT/'photos/inbox').parts; angler=parts[0] if parts[0] in ('C','M') else ''
- if not angler: print('Photo must be under C or M:',p.name); continue
+ parts=p.relative_to(ROOT/'photos/inbox').parts; angler=parts[0] if re.fullmatch(r'C|M|O\d+',parts[0]) else ''
+ if not angler: print('Photo must be under C, M or O1, O2, ...:',p.name); continue
  mime={'.jpg':'jpeg','.jpeg':'jpeg','.png':'png','.webp':'webp'}[p.suffix.lower()]
  payload={'model':os.getenv('VISION_MODEL','gpt-4.1-mini'),'messages':[{'role':'user','content':[{'type':'text','text':'Extract original photo date and time (not phone clock), species DSM or Milkfish or Unknown. Return JSON keys timestamp_sgt (YYYY-MM-DD HH:MM or empty if any part uncertain), species, notes. Never guess year or location.'},{'type':'image_url','image_url':{'url':f'data:image/{mime};base64,'+base64.b64encode(p.read_bytes()).decode()}}]}],'response_format':{'type':'json_object'}}
  try:
